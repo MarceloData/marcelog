@@ -15,6 +15,10 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      # cosign v3 signatures do not verify in the cluster's Kyverno yet (see ci.yml).
+      - dependency-name: sigstore/cosign-installer
+        update-types: ['version-update:semver-major']
   - package-ecosystem: docker
     directory: /deploy
     schedule: { interval: weekly }

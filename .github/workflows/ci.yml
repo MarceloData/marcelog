@@ -132,17 +132,18 @@ jobs:
             org.opencontainers.image.revision=${{ github.sha }}
           tags: ${{ env.IMAGE }}:${{ steps.tag.outputs.tag }}
 
-      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      # cosign v2 on purpose (installer v3, the pin monorepo-gitops uses). cosign v3 writes Sigstore
+      # bundles to OCI referrers, and even its classic mode leaves out the Fulcio chain; the
+      # cluster's Kyverno 1.18 then fails with "no signatures found" or "unknown authority".
+      # Move to v4 only once Kyverno verifies Sigstore bundles. Dependabot ignores this major.
+      - uses: sigstore/cosign-installer@f713795cb21599bc4e5c4b58cbad1da852d7eeb9 # v3
 
       # Keyless: the certificate names this workflow on master, triggered by push. monorepo-gitops
       # checks exactly that identity before promoting, and Kyverno checks it again at admission.
       - name: sign the digest
         env:
           REF: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
-        # Classic signature format (`.sig` tag), not the cosign v3 bundle in OCI referrers: the
-        # cluster's Kyverno (1.18) only finds the classic one and answers "no signatures found"
-        # otherwise. Drop both flags once Kyverno verifies Sigstore bundles.
-        run: cosign sign --yes --new-bundle-format=false --use-signing-config=false "$REF"
+        run: cosign sign --yes "$REF"
 
       - name: summary
         env:
