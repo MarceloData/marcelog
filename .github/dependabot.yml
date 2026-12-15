@@ -8,6 +8,10 @@ updates:
         patterns: ['astro', '@astrojs/*', 'astro-*']
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # astro check (@astrojs/check) does not support TypeScript 7 yet; lift once it does.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }

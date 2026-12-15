@@ -10,9 +10,11 @@
 FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
 WORKDIR /src
 ENV ASTRO_TELEMETRY_DISABLED=1
-RUN corepack enable
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+# Node 25+ images no longer ship corepack: install the exact pnpm pinned in packageManager.
+RUN npm install -g --no-fund --no-audit \
+      "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]")"
 COPY apps/web/package.json ./apps/web/
 RUN pnpm install --frozen-lockfile --filter web...
 
@@ -24,11 +26,11 @@ RUN pnpm --filter web build
 # Runtime
 # ---------------------------------------------------------------------------
 # Official nginx made unprivileged the way nginxinc/nginx-unprivileged does it (see the Amilion
-# web.Dockerfile for why not that image). The upgrades below fix HIGH advisories not yet in the
-# base image; drop each once the base image carries it (the CI image scan shows it).
+# web.Dockerfile for why not that image). `apk upgrade` pulls Alpine security fixes that the base
+# image does not carry yet; the CI image scan (CRITICAL/HIGH with a fix) gates the result.
 FROM nginx:1.31.0-alpine@sha256:2f07d83bf561b506400dc183b1b2003803e39efbd22451f848adaba14d28c7c7 AS runtime
 
-RUN apk upgrade --no-cache libxml2 libcrypto3 libssl3 busybox busybox-binsh ssl_client \
+RUN apk upgrade --no-cache \
  && rm -f /etc/nginx/conf.d/default.conf \
  && chown -R 101:0 /var/cache/nginx \
  && chmod -R g+w /var/cache/nginx
