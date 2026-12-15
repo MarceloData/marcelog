@@ -13,7 +13,7 @@ export const site = {
   },
   links: {
     github: 'https://github.com/MarceloData',
-    linkedin: 'https://www.linkedin.com/in/TODO',
+    linkedin: 'https://www.linkedin.com/in/marcelo-renato-alves/',
     repo: 'https://github.com/MarceloData/marcelog',
   },
   stack: [
