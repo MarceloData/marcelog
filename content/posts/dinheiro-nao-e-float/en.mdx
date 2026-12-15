@@ -1,0 +1,62 @@
+---
+title: 'Money is not a float'
+description: 'Why 0.1 + 0.2 is not 0.3 in binary floating point, and how to represent money without losing cents.'
+date: 2026-12-14
+category: math
+tags: ['floating point', 'C#', 'PostgreSQL', 'finance']
+featured: true
+slug: money-is-not-a-float
+---
+
+Every financial system eventually runs into the same bug: a report that is off by one cent. The cause is almost always the same: monetary values stored as binary floating point.
+
+## The problem
+
+A `double` follows IEEE 754: the value is stored as
+
+$$
+x = (-1)^s \times 1.m \times 2^{e}
+$$
+
+Fractions whose denominator is not a power of 2 have no finite representation in base 2. The number $0.1$ becomes a repeating binary fraction, and what gets stored is only the nearest approximation.
+
+```csharp title="Program.cs"
+double a = 0.1, b = 0.2;
+Console.WriteLine(a + b == 0.3);   // False
+Console.WriteLine(a + b);          // 0.30000000000000004
+```
+
+## The fix
+
+Use a **decimal** (base 10) type or integers in the smallest unit (cents):
+
+```csharp title="Program.cs" ins={1-2}
+decimal a = 0.1m, b = 0.2m;
+Console.WriteLine(a + b == 0.3m);  // True
+```
+
+In the database, the equivalent is `numeric` with an explicit scale:
+
+```sql
+CREATE TABLE ledger_entry (
+  id        bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  amount    numeric(19, 4) NOT NULL,
+  currency  char(3)        NOT NULL  -- ISO 4217
+);
+```
+
+<Callout type="warning" title="Careful">
+  Always store the amount together with its currency. A number without a currency is just a number.
+</Callout>
+
+## Rounding and allocation
+
+Even with `decimal`, splitting USD 100.00 into 3 installments leaves a remainder. The rule must be explicit: who gets the leftover cent? A common strategy is to spread the remainder over the first installments, guaranteeing that
+
+$$
+\sum_{i=1}^{n} p_i = V
+$$
+
+> If the parts do not add up to the whole, the system is wrong, no matter how small the difference.
+>
+> house rule

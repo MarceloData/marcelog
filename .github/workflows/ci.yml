@@ -1,0 +1,148 @@
+name: ci
+
+# Public repository. Rules that keep it safe to run CI on pull requests from anyone:
+#   - GitHub-hosted runners only: a self-hosted runner would run a stranger's code on the home
+#     cluster network.
+#   - No repository secrets at all. Pull requests get a read-only GITHUB_TOKEN; only the
+#     `publish` job (push to master, after every check) gets `packages: write` and an OIDC
+#     identity for keyless signing.
+#   - Deployment is pulled, not pushed: monorepo-gitops (private) verifies the cosign signature of
+#     the published digest and opens the promotion PR itself. Nothing here can write to it.
+#   - Actions and images pinned by SHA/digest.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+  IMAGE: ghcr.io/marcelodata/marcelog
+
+jobs:
+  secrets:
+    name: secret scanning
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Whole history: a secret removed in a later commit is still a leaked secret.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: gitleaks
+        run: >-
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" -w /repo "$GITLEAKS_IMAGE"
+          git --redact --no-banner --no-color --verbose .
+
+  site:
+    name: format, check and build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm check
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+      - run: pnpm build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+
+  # Holds a write token and a signing identity: no Actions cache restored, no artifact consumed.
+  # It rebuilds the image from the commit, scans it, and only then pushes and signs.
+  publish:
+    name: publish image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: [secrets, site]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Immutable tag, the form monorepo-gitops pins: prod-sha.<12 hex of the commit>.
+      - name: tag
+        id: tag
+        run: echo "tag=prod-sha.${GITHUB_SHA:0:12}" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+        with:
+          driver-opts: image=moby/buildkit:v0.34.1@sha256:99368f3e46177c6405b9740e4461d91cee004128daeecca78d4ceac50ec1da5c
+          cache-binary: false
+
+      - name: build for the scan
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/Dockerfile
+          tags: marcelog:scan
+          load: true
+
+      - name: scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: marcelog:scan
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+          ignore-unfixed: true
+          cache: false
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: push
+        id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          file: deploy/Dockerfile
+          push: true
+          sbom: true
+          provenance: mode=max
+          labels: |
+            org.opencontainers.image.source=https://github.com/MarceloData/marcelog
+            org.opencontainers.image.revision=${{ github.sha }}
+          tags: ${{ env.IMAGE }}:${{ steps.tag.outputs.tag }}
+
+      - uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+
+      # Keyless: the certificate names this workflow on master, triggered by push. monorepo-gitops
+      # checks exactly that identity before promoting, and Kyverno checks it again at admission.
+      - name: sign the digest
+        env:
+          REF: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+        run: cosign sign --yes "$REF"
+
+      - name: summary
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: echo "::notice::${IMAGE}:${TAG} published and signed (${DIGEST})"

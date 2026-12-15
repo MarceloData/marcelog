@@ -1,0 +1,61 @@
+---
+title: 'Dinheiro não é float'
+description: 'Por que 0,1 + 0,2 não dá 0,3 em ponto flutuante binário, e como representar valores monetários sem perder centavos.'
+date: 2026-12-14
+category: math
+tags: ['ponto flutuante', 'C#', 'PostgreSQL', 'finanças']
+featured: true
+---
+
+Todo sistema financeiro acaba esbarrando no mesmo bug: um relatório que não fecha por um centavo. Quase sempre a causa é a mesma: valores monetários guardados em ponto flutuante binário.
+
+## O problema
+
+Um `double` segue o padrão IEEE 754: o valor é armazenado como
+
+$$
+x = (-1)^s \times 1.m \times 2^{e}
+$$
+
+Frações cujo denominador não é potência de 2 não têm representação finita em base 2. O número $0{,}1$ vira uma dízima periódica binária, e o valor guardado é só a aproximação mais próxima.
+
+```csharp title="Program.cs"
+double a = 0.1, b = 0.2;
+Console.WriteLine(a + b == 0.3);   // False
+Console.WriteLine(a + b);          // 0.30000000000000004
+```
+
+## A solução
+
+Use um tipo **decimal** (base 10) ou inteiros na menor unidade (centavos):
+
+```csharp title="Program.cs" ins={1-2}
+decimal a = 0.1m, b = 0.2m;
+Console.WriteLine(a + b == 0.3m);  // True
+```
+
+No banco, o equivalente é `numeric` com escala explícita:
+
+```sql
+CREATE TABLE lancamento (
+  id      bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  valor   numeric(19, 4) NOT NULL,
+  moeda   char(3)        NOT NULL  -- ISO 4217
+);
+```
+
+<Callout type="warning" title="Cuidado">
+  Guarde sempre o valor junto com a moeda. Um número sem moeda é só um número.
+</Callout>
+
+## Arredondamento e rateio
+
+Mesmo com `decimal`, dividir R\$ 100,00 em 3 parcelas deixa um resto. A regra precisa ser explícita: quem recebe o centavo que sobra? Uma estratégia comum é distribuir o resto nas primeiras parcelas, garantindo que
+
+$$
+\sum_{i=1}^{n} p_i = V
+$$
+
+> Se a soma das partes não fecha com o todo, o sistema está errado, por menor que seja a diferença.
+>
+> regra da casa

@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { localePath, otherLang, useTranslations, type Lang } from '../i18n/ui';
+
+export interface Props {
+  lang: Lang;
+  alternates: Partial<Record<Lang, string>>;
+  active?: 'articles' | 'categories' | 'about';
+}
+
+const { lang, alternates, active } = Astro.props;
+const t = useTranslations(lang);
+const target = otherLang(lang);
+const switchHref = alternates[target] ?? localePath(target);
+
+const links = [
+  { id: 'articles', href: localePath(lang), label: t('nav.articles') },
+  { id: 'categories', href: localePath(lang, 'archive'), label: t('nav.categories') },
+  { id: 'about', href: localePath(lang, 'about'), label: t('nav.about') },
+] as const;
+
+const iconButton =
+  'flex h-11 w-11 items-center justify-center rounded-[10px] border border-line text-ink hover:border-hover-line hover:text-ink';
+---
+
+<header class="border-b border-line">
+  <div class="wrap flex flex-wrap items-center justify-between gap-5 py-[22px]">
+    <Logo href={localePath(lang)} />
+    <nav
+      aria-label={t('nav.main')}
+      class="flex flex-wrap items-center gap-6 text-[15px] font-medium md:gap-8"
+    >
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={active === link.id ? 'page' : undefined}
+          class:list={[
+            'no-underline hover:text-ink',
+            active === link.id ? 'text-ink' : 'text-muted',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <div class="flex items-center gap-3">
+      <a
+        href={`${localePath(lang, 'archive')}#search`}
+        aria-label={t('nav.search')}
+        class={iconButton}
+      >
+        <Icon name="search" />
+      </a>
+      <button
+        type="button"
+        class:list={[iconButton, 'cursor-pointer']}
+        aria-label={t('theme.toggle')}
+        data-theme-toggle
+      >
+        <Icon name="moon" class="dark:hidden" />
+        <Icon name="sun" class="hidden dark:block" />
+      </button>
+      <a
+        href={switchHref}
+        hreflang={target}
+        lang={target}
+        title={t('lang.switch')}
+        class="flex h-11 items-center rounded-[10px] bg-accent px-4 font-mono text-sm font-medium text-on-accent no-underline hover:bg-accent-hover hover:text-on-accent"
+      >
+        <span class="sr-only">{t('lang.switch')}</span>
+        <span aria-hidden="true">{t('lang.switchShort')}</span>
+      </a>
+    </div>
+  </div>
+  <slot />
+</header>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('theme', next);
+    });
+  });
+</script>

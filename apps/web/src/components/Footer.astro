@@ -1,0 +1,34 @@
+---
+import Logo from './Logo.astro';
+import { localePath, useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../site.config';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="wrap flex flex-wrap items-center justify-between gap-5 py-10 text-sm text-subtle">
+    <Logo size="sm" />
+    <nav aria-label={t('nav.footer')} class="flex flex-wrap gap-6">
+      <a class="text-muted no-underline hover:text-ink" href={`/${lang}/rss.xml`}>
+        RSS
+      </a>
+      <a class="text-muted no-underline hover:text-ink" href={site.links.github} rel="me">
+        GitHub
+      </a>
+      <a class="text-muted no-underline hover:text-ink" href={site.links.linkedin} rel="me">
+        LinkedIn
+      </a>
+      <a class="text-muted no-underline hover:text-ink" href={localePath(lang, 'about')}>
+        {t('nav.about')}
+      </a>
+    </nav>
+    <span>{t('footer.rights', { year, name: site.author.name })}</span>
+  </div>
+</footer>

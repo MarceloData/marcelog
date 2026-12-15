@@ -1,0 +1,25 @@
+---
+import { site } from '../site.config';
+
+export interface Props {
+  href?: string;
+  size?: 'md' | 'sm';
+}
+
+const { href, size = 'md' } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  href={href}
+  class:list={[
+    'flex items-center gap-2.5 font-display font-bold tracking-tight text-ink no-underline hover:text-ink',
+    size === 'md' ? 'text-[22px]' : 'text-lg',
+  ]}
+>
+  <span
+    aria-hidden="true"
+    class:list={['inline-block bg-accent', size === 'md' ? 'h-[22px] w-3' : 'h-[17px] w-[9px]']}
+  ></span>
+  {site.name}
+</Tag>

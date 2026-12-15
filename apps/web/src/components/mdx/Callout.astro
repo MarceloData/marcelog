@@ -1,0 +1,23 @@
+---
+/**
+ * Usage in MDX (no import needed):
+ *   <Callout title="Dica">Texto do destaque.</Callout>
+ *   <Callout type="warning" title="Cuidado">…</Callout>
+ */
+import Icon from '../Icon.astro';
+
+export interface Props {
+  type?: 'info' | 'warning';
+  title?: string;
+}
+
+const { type = 'info', title } = Astro.props;
+---
+
+<aside class="not-prose flex items-start gap-4 rounded-[14px] border border-soft-line bg-soft/50 px-6 py-[22px] text-base leading-[1.65] text-body dark:bg-surface">
+  <Icon name={type} size={22} class="mt-1 flex-none text-accent" />
+  <div class="[&>p]:m-0 [&>p+p]:mt-3">
+    {title && <strong class="text-ink">{title}: </strong>}
+    <slot />
+  </div>
+</aside>

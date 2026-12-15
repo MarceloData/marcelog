@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArchiveList from '../../../components/ArchiveList.astro';
+import CategoryChips from '../../../components/CategoryChips.astro';
+import { localePath, locales, useTranslations, type Lang } from '../../../i18n/ui';
+import { getPosts } from '../../../lib/posts';
+import { categories, getCategory, type CategoryId } from '../../../site.config';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) => categories.map((c) => ({ params: { lang, category: c.id } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const category = getCategory(Astro.params.category as CategoryId);
+const t = useTranslations(lang);
+const all = await getPosts(lang);
+const posts = all.filter((p) => p.entry.data.category === category.id);
+const available = new Set(all.map((p) => p.entry.data.category));
+const alternates = Object.fromEntries(
+  locales.map((l) => [l, localePath(l, `categories/${category.id}`)]),
+);
+---
+
+<BaseLayout
+  lang={lang}
+  title={category.label[lang]}
+  description={category.description[lang]}
+  alternates={alternates}
+  active="categories"
+>
+  <section class="dots border-b border-line">
+    <div class="wrap flex flex-col gap-6 pb-16 pt-20">
+      <p class="m-0 font-mono text-sm text-accent">{t('category.kicker', { id: category.id })}</p>
+      <h1 class="m-0 flex items-baseline gap-5 font-display text-5xl font-bold leading-[1.02] tracking-[-0.035em] text-heading md:text-[64px]">
+        <span aria-hidden="true" class="font-mono text-4xl font-medium text-accent md:text-5xl">
+          {category.glyph}
+        </span>
+        {category.label[lang]}
+      </h1>
+      <p class="m-0 max-w-[600px] text-[19px] leading-relaxed text-muted">
+        {category.description[lang]}
+      </p>
+      <a href={localePath(lang, 'archive')} class="font-mono text-sm no-underline">
+        {t('category.back')}
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap pt-10">
+    <CategoryChips lang={lang} available={available} current={category.id} />
+  </section>
+
+  <section class="wrap pb-26 pt-12">
+    {posts.length > 0 ? (
+      <ArchiveList lang={lang} posts={posts} />
+    ) : (
+      <p class="text-muted">{t('home.empty')}</p>
+    )}
+  </section>
+</BaseLayout>

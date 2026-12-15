@@ -1,0 +1,29 @@
+---
+import Avatar from './Avatar.astro';
+import { localePath, useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../site.config';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class="flex flex-wrap items-center gap-5 rounded-[18px] border border-line bg-surface p-7">
+  <Avatar size={72} />
+  <div class="flex flex-[1_1_280px] flex-col gap-1.5">
+    <span class="font-mono text-xs uppercase tracking-[0.08em] text-subtle">
+      {t('post.writtenBy')}
+    </span>
+    <span class="font-display text-xl font-semibold text-heading">{site.author.name}</span>
+    <span class="text-[15px] leading-normal text-muted">{t('site.tagline')}</span>
+  </div>
+  <a
+    href={localePath(lang, 'about')}
+    class="flex h-11 items-center rounded-[10px] border border-line px-[18px] text-sm font-semibold text-ink no-underline hover:border-hover-line hover:text-ink"
+  >
+    {t('post.aboutMe')}
+  </a>
+</div>

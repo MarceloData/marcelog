@@ -1,0 +1,39 @@
+---
+/**
+ * Language picker at "/". In production nginx redirects "/" by Accept-Language before
+ * this page is served; this page covers `astro preview`, other hosts and clients without JS.
+ */
+import '../styles/global.css';
+import { defaultLang, langName, langTag, localePath, locales } from '../i18n/ui';
+import { site } from '../site.config';
+---
+
+<!doctype html>
+<html lang={langTag[defaultLang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.name}</title>
+    <link rel="canonical" href={new URL(localePath(defaultLang), site.url).href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {locales.map((l) => (
+      <link rel="alternate" hreflang={langTag[l]} href={new URL(localePath(l), site.url).href} />
+    ))}
+    <script is:inline>
+      (() => {
+        const langs = navigator.languages ?? [navigator.language];
+        const pt = langs.some((l) => l.toLowerCase().startsWith('pt'));
+        location.replace(pt ? '/pt/' : '/en/');
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen items-center justify-center bg-bg">
+    <nav class="flex gap-4 font-mono">
+      {locales.map((l) => (
+        <a href={localePath(l)} hreflang={l}>
+          {langName[l]}
+        </a>
+      ))}
+    </nav>
+  </body>
+</html>

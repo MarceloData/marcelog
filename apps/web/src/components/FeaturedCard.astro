@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations } from '../i18n/ui';
+import type { Post } from '../lib/posts';
+import { getCategory } from '../site.config';
+
+export interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { title, description, category, tags } = post.entry.data;
+const cat = getCategory(category);
+const t = useTranslations(post.lang);
+---
+
+<a
+  href={post.url}
+  class="card flex min-w-0 flex-[1_1_460px] flex-col overflow-hidden rounded-[20px] text-inherit no-underline hover:text-inherit"
+>
+  <div
+    aria-hidden="true"
+    class="border-b border-line bg-surface-2 px-[22px] pb-[26px] pt-[18px] font-mono text-sm leading-[1.9]"
+  >
+    <div class="mb-[18px] flex gap-[7px]">
+      <span class="h-[11px] w-[11px] rounded-full bg-line"></span>
+      <span class="h-[11px] w-[11px] rounded-full bg-line"></span>
+      <span class="h-[11px] w-[11px] rounded-full bg-accent"></span>
+    </div>
+    <div class="text-subtle">// {cat.label[post.lang].toLowerCase()}</div>
+    <div class="truncate">
+      <span class="text-accent">$ cat</span> <span class="text-ink">{post.slug}.mdx</span>
+    </div>
+    {tags.length > 0 && (
+      <div class="truncate text-ink">
+        <span class="text-code-type">tags</span> = [{tags.map((tag) => `"${tag}"`).join(', ')}]
+      </div>
+    )}
+    <div class="text-ink">
+      <span class="text-code-type">read_time</span> = {post.minutes}
+      <span class="text-subtle">min</span>
+      <span class="animate-pulse text-accent">▍</span>
+    </div>
+  </div>
+  <div class="flex flex-col gap-3.5 px-7 pb-[30px] pt-[26px]">
+    <div class="flex items-center gap-3 text-[13px]">
+      <span class="rounded-full bg-accent px-2.5 py-[5px] font-semibold text-on-accent">
+        {t('post.featured')}
+      </span>
+      <span class="font-mono text-subtle">
+        {cat.label[post.lang]} · {t('post.minutes', { n: post.minutes })}
+      </span>
+    </div>
+    <h2 class="m-0 font-display text-[30px] leading-[1.15] tracking-tight text-heading">{title}</h2>
+    <p class="m-0 text-base leading-relaxed text-muted">{description}</p>
+    <span class="flex items-center gap-2 text-[15px] font-semibold text-accent">
+      {t('post.read')}
+      <Icon name="arrow" size={16} />
+    </span>
+  </div>
+</a>

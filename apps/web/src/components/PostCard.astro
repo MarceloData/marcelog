@@ -1,0 +1,46 @@
+---
+import { formatDate, useTranslations } from '../i18n/ui';
+import type { Post } from '../lib/posts';
+import { getCategory } from '../site.config';
+
+export interface Props {
+  post: Post;
+  /** Position in the grid; alternates the cover style like the design. */
+  index?: number;
+  /** Compact card without cover, used in "read next". */
+  compact?: boolean;
+}
+
+const { post, index = 0, compact = false } = Astro.props;
+const { title, description, date, category } = post.entry.data;
+const cat = getCategory(category);
+const t = useTranslations(post.lang);
+const covers = ['dots', 'bg-soft text-on-soft', 'dots', 'bg-surface-2'] as const;
+const cover = covers[index % covers.length];
+---
+
+<a
+  href={post.url}
+  class="card flex flex-col overflow-hidden rounded-[18px] text-inherit no-underline hover:text-inherit"
+>
+  {!compact && (
+    <div
+      aria-hidden="true"
+      class:list={[
+        'flex h-[180px] items-center justify-center border-b border-line font-mono text-6xl font-medium text-accent',
+        cover,
+      ]}
+    >
+      <span class:list={[cover.includes('bg-soft') && 'dark:text-on-soft']}>{cat.glyph}</span>
+    </div>
+  )}
+  <div class:list={['flex flex-1 flex-col gap-3', compact ? 'p-7' : 'px-6 pb-[26px] pt-6']}>
+    <span class="kicker">{cat.label[post.lang]}</span>
+    <h3 class="m-0 font-display text-[22px] leading-tight tracking-tight text-ink">{title}</h3>
+    {!compact && <p class="m-0 text-[15px] leading-relaxed text-muted">{description}</p>}
+    <span class="mt-auto pt-2 font-mono text-[13px] text-subtle">
+      <time datetime={date.toISOString()}>{formatDate(date, post.lang)}</time> ·{' '}
+      {t('post.minutes', { n: post.minutes })}
+    </span>
+  </div>
+</a>

@@ -1,0 +1,49 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { site } from '../site.config';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const button =
+  'flex h-14 items-center gap-2.5 rounded-xl px-6 text-base font-semibold no-underline';
+---
+
+<section id="follow" class="wrap pb-26">
+  <div class="flex flex-wrap items-center justify-between gap-8 rounded-3xl bg-soft p-8 text-on-soft md:p-14">
+    <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
+      <p class="m-0 font-mono text-sm font-medium text-accent dark:text-on-soft">
+        {t('follow.kicker')}
+      </p>
+      <h2 class="m-0 font-display text-4xl leading-[1.05] tracking-tight md:text-[44px]">
+        {t('follow.title')}
+      </h2>
+      <p class="m-0 text-[17px] leading-normal text-on-soft-muted">{t('follow.lead')}</p>
+    </div>
+    <div class="flex flex-wrap gap-2.5">
+      <a
+        href={site.links.linkedin}
+        rel="me"
+        class:list={[
+          button,
+          'bg-accent text-on-accent hover:text-on-accent dark:bg-on-soft dark:text-soft dark:hover:text-soft',
+        ]}
+      >
+        <Icon name="linkedin" /> LinkedIn
+      </a>
+      <a
+        href={`/${lang}/rss.xml`}
+        class:list={[
+          button,
+          'border border-soft-line bg-surface text-ink hover:text-ink dark:border-on-soft dark:bg-transparent dark:text-on-soft dark:hover:text-on-soft',
+        ]}
+      >
+        <Icon name="rss" /> RSS
+      </a>
+    </div>
+  </div>
+</section>

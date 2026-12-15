@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath, locales, useTranslations } from '../i18n/ui';
+
+const pt = useTranslations('pt');
+const en = useTranslations('en');
+const alternates = Object.fromEntries(locales.map((l) => [l, localePath(l)]));
+---
+
+<BaseLayout lang="pt" title={pt('404.title')} alternates={alternates}>
+  <section class="dots border-b border-line">
+    <div class="wrap flex flex-col gap-6 py-28">
+      <p class="m-0 font-mono text-sm text-accent">$ curl -I {Astro.url.pathname} → 404</p>
+      <h1 class="m-0 font-display text-5xl font-bold tracking-[-0.035em] text-heading md:text-[64px]">
+        {pt('404.title')} <span class="text-faint">/ {en('404.title')}</span>
+      </h1>
+      <p class="m-0 text-[19px] text-muted">
+        {pt('404.lead')} <span lang="en">{en('404.lead')}</span>
+      </p>
+      <div class="flex gap-4 font-mono">
+        <a href={localePath('pt')}>{pt('404.back')}</a>
+        <a href={localePath('en')} lang="en">
+          {en('404.back')}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

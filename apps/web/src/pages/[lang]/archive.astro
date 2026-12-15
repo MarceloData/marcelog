@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchiveList from '../../components/ArchiveList.astro';
+import Icon from '../../components/Icon.astro';
+import { localePath, locales, useTranslations, type Lang } from '../../i18n/ui';
+import { getPosts } from '../../lib/posts';
+import { categories } from '../../site.config';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const posts = await getPosts(lang);
+const counts = new Map<string, number>();
+for (const post of posts) {
+  counts.set(post.entry.data.category, (counts.get(post.entry.data.category) ?? 0) + 1);
+}
+const alternates = Object.fromEntries(locales.map((l) => [l, localePath(l, 'archive')]));
+---
+
+<BaseLayout lang={lang} title={t('archive.title')} alternates={alternates} active="categories">
+  <section class="dots border-b border-line">
+    <div class="wrap flex flex-col gap-6 pb-16 pt-20">
+      <p class="m-0 font-mono text-sm text-accent">{t('archive.kicker')}</p>
+      <h1 class="m-0 font-display text-5xl font-bold leading-[1.02] tracking-[-0.035em] text-heading md:text-[64px]">
+        {t('archive.title')}
+      </h1>
+      <p class="m-0 max-w-[600px] text-[19px] leading-relaxed text-muted">{t('archive.lead')}</p>
+      <div class="flex h-14 max-w-[640px] items-center gap-3 rounded-[14px] border border-line bg-surface px-[18px] focus-within:border-accent">
+        <Icon name="search" size={20} class="text-subtle" />
+        <label for="search" class="sr-only">
+          {t('archive.search')}
+        </label>
+        <input
+          id="search"
+          type="search"
+          autocomplete="off"
+          placeholder={t('archive.searchPlaceholder')}
+          class="h-full min-w-0 flex-1 border-0 bg-transparent text-base text-ink outline-none placeholder:text-subtle"
+        />
+        <kbd class="rounded-md border border-line px-2 py-1 font-mono text-xs text-subtle">/</kbd>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pb-6 pt-18">
+    <h2 class="m-0 mb-7 font-display text-[32px] tracking-tight text-heading">
+      {t('archive.categories')}
+    </h2>
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))] gap-5">
+      {categories.map((c, index) => (
+        <a
+          href={localePath(lang, `categories/${c.id}`)}
+          class:list={[
+            'card flex min-h-[150px] flex-col gap-3.5 rounded-[18px] p-[26px] text-inherit no-underline hover:text-inherit',
+            index === 0 && '!border-soft-line !bg-soft text-on-soft',
+          ]}
+        >
+          <span
+            class:list={[
+              'font-mono text-[26px] font-medium',
+              index === 0 ? 'text-accent dark:text-on-soft' : 'text-accent',
+            ]}
+          >
+            {c.glyph}
+          </span>
+          <span class="flex items-baseline justify-between gap-2">
+            <span
+              class:list={[
+                'font-display text-[22px] font-bold',
+                index === 0 ? 'text-on-soft' : 'text-ink',
+              ]}
+            >
+              {c.label[lang]}
+            </span>
+            <span
+              class:list={['font-mono text-xs', index === 0 ? 'text-on-soft-muted' : 'text-subtle']}
+            >
+              {counts.get(c.id) ?? 0}
+            </span>
+          </span>
+          <span
+            class:list={[
+              'text-sm leading-normal',
+              index === 0 ? 'text-on-soft-muted' : 'text-muted',
+            ]}
+          >
+            {c.description[lang]}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap pb-26 pt-14">
+    <ArchiveList lang={lang} posts={posts} interactive />
+  </section>
+</BaseLayout>

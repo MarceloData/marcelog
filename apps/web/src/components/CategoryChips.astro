@@ -1,0 +1,35 @@
+---
+import { localePath, useTranslations, type Lang } from '../i18n/ui';
+import { categories, type CategoryId } from '../site.config';
+
+export interface Props {
+  lang: Lang;
+  /** Categories that have at least one post; others are hidden. */
+  available: Set<CategoryId>;
+  current?: CategoryId;
+}
+
+const { lang, available, current } = Astro.props;
+const t = useTranslations(lang);
+const chip = 'rounded-full border px-4 py-2.5 text-sm font-medium no-underline transition-colors';
+const idle = 'border-line text-body hover:bg-soft hover:text-on-soft';
+const on = 'border-accent bg-accent text-on-accent hover:text-on-accent';
+---
+
+<div class="flex flex-wrap items-center gap-2.5">
+  <span class="mr-1.5 font-mono text-[13px] text-subtle">{t('home.explore')}</span>
+  <a href={localePath(lang, 'archive')} class:list={[chip, current ? idle : on]}>
+    {t('home.all')}
+  </a>
+  {categories
+    .filter((c) => available.has(c.id))
+    .map((c) => (
+      <a
+        href={localePath(lang, `categories/${c.id}`)}
+        aria-current={current === c.id ? 'page' : undefined}
+        class:list={[chip, current === c.id ? on : idle]}
+      >
+        {c.label[lang]}
+      </a>
+    ))}
+</div>

@@ -1,0 +1,40 @@
+---
+title: 'Hello, world: why this blog exists'
+description: 'A place to write about data, software, DevOps, SRE and math, with real code and no shortcuts.'
+date: 2026-12-15
+category: career
+tags: ['blog', 'writing']
+slug: welcome
+---
+
+Writing is the most honest way to find out whether you understood something. This blog is where I will record what I learn building and running systems, from the data model to the cluster.
+
+## What you will find here
+
+- **Data:** modeling, PostgreSQL, pipelines and analytics.
+- **Software:** backend, frontend and architecture.
+- **DevOps & SRE:** Kubernetes, GitOps, observability and reliability.
+- **Math:** mathematics and statistics applied to real problems.
+
+## How posts are written
+
+Each article is an MDX file versioned in Git, in Portuguese and English. Code gets syntax highlighting:
+
+```bash title="publish.sh"
+pnpm new-post "My next article"
+git commit -am "post: my next article" && git push
+```
+
+And formulas are rendered with KaTeX, such as the sample mean:
+
+$$
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i
+$$
+
+<Callout title="Tip">
+  Every post gets an automatically generated preview image, ready for LinkedIn.
+</Callout>
+
+## Next steps
+
+To follow along, subscribe to the RSS feed or follow me on LinkedIn. Topic suggestions are welcome.

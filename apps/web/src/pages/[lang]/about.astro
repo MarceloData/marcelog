@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { localePath, locales, useTranslations, type Lang } from '../../i18n/ui';
+import { site } from '../../site.config';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const alternates = Object.fromEntries(locales.map((l) => [l, localePath(l, 'about')]));
+const items = [
+  ['about.what1.title', 'about.what1.text'],
+  ['about.what2.title', 'about.what2.text'],
+  ['about.what3.title', 'about.what3.text'],
+] as const;
+const social =
+  'flex h-12 items-center gap-2.5 rounded-xl border border-line px-[18px] text-[15px] font-medium text-ink no-underline transition-colors hover:border-accent hover:text-accent';
+---
+
+<BaseLayout lang={lang} title={t('nav.about')} alternates={alternates} active="about">
+  <section class="dots border-b border-line">
+    <div class="wrap flex flex-wrap items-center gap-16 py-22">
+      <div class="relative min-w-0 flex-[0_1_380px]">
+        <div
+          class="absolute inset-0 translate-x-[18px] translate-y-[18px] rounded-3xl bg-soft-line"
+          aria-hidden="true"
+        ></div>
+        {site.author.avatar ? (
+          <img
+            src={site.author.avatar}
+            alt={site.author.name}
+            class="relative aspect-[4/5] w-full rounded-3xl border border-line object-cover"
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            class="relative flex aspect-[4/5] w-full items-center justify-center rounded-3xl border border-line bg-soft font-display text-8xl font-bold text-on-soft"
+          >
+            {site.author.initials}
+          </div>
+        )}
+      </div>
+      <div class="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
+        <p class="m-0 font-mono text-sm text-accent">{t('about.kicker')}</p>
+        <h1 class="m-0 font-display text-5xl font-bold leading-[1.02] tracking-[-0.035em] text-heading md:text-[64px]">
+          {t('about.hello')} <span class="text-accent">{site.author.name}</span>.
+        </h1>
+        <p class="m-0 text-xl leading-relaxed text-body">{t('about.role')}</p>
+        <p class="m-0 text-[17px] leading-[1.7] text-muted">{t('about.bio')}</p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a class={social} href={site.links.github} rel="me">
+            <Icon name="github" />
+            GitHub
+          </a>
+          <a class={social} href={site.links.linkedin} rel="me">
+            <Icon name="linkedin" />
+            LinkedIn
+          </a>
+          <a class={social} href={`/${lang}/rss.xml`}>
+            <Icon name="rss" />
+            RSS
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap pb-10 pt-22">
+    <h2 class="m-0 mb-8 font-display text-4xl tracking-tight text-heading">{t('about.what')}</h2>
+    <div class="grid grid-cols-[repeat(auto-fill,minmax(min(300px,100%),1fr))] gap-6">
+      {items.map(([title, text], index) => (
+        <div class="flex flex-col gap-3.5 rounded-[18px] border border-line bg-surface p-[30px]">
+          <span class="font-mono text-sm text-accent">{String(index + 1).padStart(2, '0')}</span>
+          <h3 class="m-0 font-display text-[22px] text-ink">{t(title)}</h3>
+          <p class="m-0 text-[15px] leading-[1.65] text-muted">{t(text)}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap pb-26 pt-12">
+    <div class="flex flex-wrap items-start gap-12 rounded-3xl border border-line bg-surface-2 p-8 md:p-12">
+      <div class="flex min-w-0 flex-[1_1_320px] flex-col gap-3">
+        <p class="m-0 font-mono text-sm text-accent">{t('about.stackKicker')}</p>
+        <h2 class="m-0 font-display text-[32px] tracking-tight text-heading">{t('about.stack')}</h2>
+        <p class="m-0 text-base leading-[1.65] text-muted">{t('about.stackLead')}</p>
+      </div>
+      <ul class="m-0 flex min-w-0 flex-[2_1_480px] list-none flex-wrap gap-2.5 p-0">
+        {site.stack.map((item) => (
+          <li class="rounded-[10px] border border-line px-4 py-2.5 font-mono text-sm text-body">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap pb-26">
+    <div class="flex flex-wrap items-center justify-between gap-8 rounded-3xl bg-soft p-8 text-on-soft md:p-14">
+      <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-3">
+        <h2 class="m-0 font-display text-4xl leading-[1.05] tracking-tight md:text-[44px]">
+          {t('about.talk')}
+        </h2>
+        <p class="m-0 text-[17px] leading-normal text-on-soft-muted">{t('about.talkLead')}</p>
+      </div>
+      <a
+        href={site.links.linkedin}
+        rel="me"
+        class="flex h-14 items-center gap-2.5 rounded-xl bg-accent px-7 text-base font-semibold text-on-accent no-underline hover:text-on-accent dark:bg-on-soft dark:text-soft dark:hover:text-soft"
+      >
+        {t('about.talkCta')}
+        <Icon name="arrow" />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
