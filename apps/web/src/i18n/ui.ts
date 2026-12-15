@@ -84,9 +84,9 @@ const pt = {
   'about.kicker': '$ whoami',
   'about.hello': 'Olá, eu sou',
   'about.role':
-    'Engenheiro de software full stack com alma de SRE. Escrevo o backend em .NET, desenho a tela em React, modelo o banco em PostgreSQL e depois fico de plantão para ver tudo isso rodar, de preferência sem me acordar às 3 da manhã.',
+    'Engenheiro de dados de dia, SRE de garagem à noite. Meu expediente é Spark, Hadoop e Hive: pipelines que movem terabytes e só chamam atenção quando atrasam. Fora dele, viro dev full stack e operador do meu próprio cluster.',
   'about.bio':
-    'Comecei pelos dados (o @MarceloData do GitHub não me deixa esquecer) e fui descendo a pilha até chegar ao kernel do cluster. Hoje construo plataformas financeiras, onde dinheiro é decimal, nunca float, e mantenho em casa um cluster k3s com GitOps, Vault e mais painéis no Grafana do que seria socialmente aceitável. Este blog é o diário de bordo: o que funcionou, o que quebrou em produção e a matemática que explica os dois casos.',
+    'Big data é o meu dia a dia (o @MarceloData do GitHub entrega). Nas horas vagas, a curiosidade desce a pilha: construo aplicações full stack, como uma plataforma financeira onde dinheiro é decimal, nunca float, e mantenho em casa um cluster k3s com GitOps, Vault e mais painéis no Grafana do que seria socialmente aceitável. Este blog é o diário de bordo: o que funcionou, o que quebrou em produção e a matemática que explica os dois casos.',
   'about.what': 'O que você encontra aqui',
   'about.what1.title': 'Guias práticos',
   'about.what1.text': 'Passo a passo com código real, do problema à solução em produção.',
@@ -179,9 +179,9 @@ const en: Record<UiKey, string> = {
   'about.kicker': '$ whoami',
   'about.hello': "Hi, I'm",
   'about.role':
-    'Full-stack software engineer with an SRE soul. I write the backend in .NET, draw the screens in React, model the database in PostgreSQL and then stay on call to watch it all run, preferably without a 3 a.m. page.',
+    'Data engineer by day, garage SRE by night. My day job is Spark, Hadoop and Hive: pipelines that move terabytes and only get noticed when they run late. After hours I turn into a full-stack dev and the operator of my own cluster.',
   'about.bio':
-    "I started with data (the @MarceloData GitHub handle won't let me forget) and kept going down the stack until I reached the cluster's guts. These days I build financial platforms, where money is a decimal and never a float, and run a k3s cluster at home with GitOps, Vault and more Grafana dashboards than is socially acceptable. This blog is the logbook: what worked, what broke in production and the math that explains both.",
+    'Big data is my day-to-day (the @MarceloData GitHub handle gives it away). In my spare time, curiosity goes down the stack: I build full-stack apps, like a financial platform where money is a decimal and never a float, and run a k3s cluster at home with GitOps, Vault and more Grafana dashboards than is socially acceptable. This blog is the logbook: what worked, what broke in production and the math that explains both.',
   'about.what': "What you'll find here",
   'about.what1.title': 'Hands-on guides',
   'about.what1.text': 'Step by step with real code, from the problem to a production solution.',
