@@ -26,7 +26,7 @@ RUN pnpm --filter web build
 # Official nginx made unprivileged the way nginxinc/nginx-unprivileged does it (see the Amilion
 # web.Dockerfile for why not that image). The upgrades below fix HIGH advisories not yet in the
 # base image; drop each once the base image carries it (the CI image scan shows it).
-FROM nginx:1.30.7-alpine@sha256:caf4e1e032a20f9c3c5e28fc7f25ffd768ad8677b4975c54193075997b3a97e3 AS runtime
+FROM nginx:1.31.0-alpine@sha256:2f07d83bf561b506400dc183b1b2003803e39efbd22451f848adaba14d28c7c7 AS runtime
 
 RUN apk upgrade --no-cache libxml2 libcrypto3 libssl3 busybox busybox-binsh ssl_client \
  && rm -f /etc/nginx/conf.d/default.conf \
