@@ -84,9 +84,9 @@ const pt = {
   'about.kicker': '$ whoami',
   'about.hello': 'Olá, eu sou',
   'about.role':
-    '[Seu cargo]. Construo sistemas de backend, dados e infraestrutura e escrevo aqui sobre o que funciona, o que quebra e por quê.',
+    'Engenheiro de software full stack com alma de SRE. Escrevo o backend em .NET, desenho a tela em React, modelo o banco em PostgreSQL e depois fico de plantão para ver tudo isso rodar, de preferência sem me acordar às 3 da manhã.',
   'about.bio':
-    '[Um parágrafo curto sobre sua trajetória: onde trabalhou, que tipo de problema gosta de resolver e o que o leitor pode esperar do blog.]',
+    'Comecei pelos dados (o @MarceloData do GitHub não me deixa esquecer) e fui descendo a pilha até chegar ao kernel do cluster. Hoje construo plataformas financeiras, onde dinheiro é decimal, nunca float, e mantenho em casa um cluster k3s com GitOps, Vault e mais painéis no Grafana do que seria socialmente aceitável. Este blog é o diário de bordo: o que funcionou, o que quebrou em produção e a matemática que explica os dois casos.',
   'about.what': 'O que você encontra aqui',
   'about.what1.title': 'Guias práticos',
   'about.what1.text': 'Passo a passo com código real, do problema à solução em produção.',
@@ -179,9 +179,9 @@ const en: Record<UiKey, string> = {
   'about.kicker': '$ whoami',
   'about.hello': "Hi, I'm",
   'about.role':
-    '[Your role]. I build backend, data and infrastructure systems and write here about what works, what breaks and why.',
+    'Full-stack software engineer with an SRE soul. I write the backend in .NET, draw the screens in React, model the database in PostgreSQL and then stay on call to watch it all run, preferably without a 3 a.m. page.',
   'about.bio':
-    '[A short paragraph about your background: where you worked, the kind of problems you like to solve and what readers can expect from this blog.]',
+    "I started with data (the @MarceloData GitHub handle won't let me forget) and kept going down the stack until I reached the cluster's guts. These days I build financial platforms, where money is a decimal and never a float, and run a k3s cluster at home with GitOps, Vault and more Grafana dashboards than is socially acceptable. This blog is the logbook: what worked, what broke in production and the math that explains both.",
   'about.what': "What you'll find here",
   'about.what1.title': 'Hands-on guides',
   'about.what1.text': 'Step by step with real code, from the problem to a production solution.',
