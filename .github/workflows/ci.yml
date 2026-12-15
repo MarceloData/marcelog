@@ -139,7 +139,10 @@ jobs:
       - name: sign the digest
         env:
           REF: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
-        run: cosign sign --yes "$REF"
+        # Classic signature format (`.sig` tag), not the cosign v3 bundle in OCI referrers: the
+        # cluster's Kyverno (1.18) only finds the classic one and answers "no signatures found"
+        # otherwise. Drop both flags once Kyverno verifies Sigstore bundles.
+        run: cosign sign --yes --new-bundle-format=false --use-signing-config=false "$REF"
 
       - name: summary
         env:

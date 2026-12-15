@@ -1,12 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    rect.bg { fill: #f5f8fc; }
-    rect.bar { fill: #3b6fb6; }
-    @media (prefers-color-scheme: dark) {
-      rect.bg { fill: #141519; }
-      rect.bar { fill: #c8f031; }
-    }
-  </style>
-  <rect class="bg" width="32" height="32" rx="7" />
-  <rect class="bar" x="12" y="6" width="8" height="20" />
+  <rect width="32" height="32" rx="7" fill="#3b6fb6" />
+  <path d="M7 23V14.5a3.5 3.5 0 0 1 7 0V23M14 14.5a3.5 3.5 0 0 1 7 0V23" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="23" y="11" width="3" height="12" rx="0.5" fill="#c8f031" />
 </svg>

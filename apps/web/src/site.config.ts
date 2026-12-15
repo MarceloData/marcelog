@@ -17,16 +17,19 @@ export const site = {
     repo: 'https://github.com/MarceloData/marcelog',
   },
   stack: [
-    'Apache Spark',
+    'Apache Spark · Databricks',
     'Hadoop · Hive',
+    'Kafka · NiFi',
     'Python',
-    'Java',
+    'Java · Quarkus',
+    'Go · Gin',
     'SQL · PostgreSQL',
-    'Docker',
-    'Kubernetes',
+    'React',
+    'Docker · Kubernetes',
     'Argo CD · GitOps',
     'CI/CD · GitHub Actions',
     'Grafana · OpenTelemetry',
+    'DevOps · SRE',
   ],
 } as const;
 
