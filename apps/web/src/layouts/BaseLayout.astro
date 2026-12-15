@@ -12,6 +12,15 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { langTag, useTranslations, type Lang } from '../i18n/ui';
 import { site } from '../site.config';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+// Browsers keep favicons for a long time: a content hash in the URL makes a new icon show up.
+const iconVersion = createHash('sha256')
+  .update(readFileSync(join(process.cwd(), 'public/favicon.svg')))
+  .digest('hex')
+  .slice(0, 8);
 
 export interface Props {
   lang: Lang;
@@ -56,9 +65,9 @@ const ogImage = new URL(image ?? `/og/${lang}.png`, site.url).href;
     <meta name="author" content={site.author.name} />
     <meta name="generator" content={Astro.generator} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={`/favicon.ico?v=${iconVersion}`} sizes="32x32" />
+    <link rel="icon" href={`/favicon.svg?v=${iconVersion}`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`/apple-touch-icon.png?v=${iconVersion}`} />
     {Object.entries(alternates).map(([l, url]) => (
       <link rel="alternate" hreflang={langTag[l as Lang]} href={new URL(url, site.url).href} />
     ))}

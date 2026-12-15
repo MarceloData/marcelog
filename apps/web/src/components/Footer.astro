@@ -19,10 +19,20 @@ const year = new Date().getFullYear();
       <a class="text-muted no-underline hover:text-ink" href={`/${lang}/rss.xml`}>
         RSS
       </a>
-      <a class="text-muted no-underline hover:text-ink" href={site.links.github} rel="me">
+      <a
+        class="text-muted no-underline hover:text-ink"
+        href={site.links.github}
+        target="_blank"
+        rel="me noopener noreferrer"
+      >
         GitHub
       </a>
-      <a class="text-muted no-underline hover:text-ink" href={site.links.linkedin} rel="me">
+      <a
+        class="text-muted no-underline hover:text-ink"
+        href={site.links.linkedin}
+        target="_blank"
+        rel="me noopener noreferrer"
+      >
         LinkedIn
       </a>
       <a class="text-muted no-underline hover:text-ink" href={localePath(lang, 'about')}>

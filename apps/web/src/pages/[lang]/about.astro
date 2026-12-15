@@ -51,11 +51,11 @@ const social =
         <p class="m-0 text-xl leading-relaxed text-body">{t('about.role')}</p>
         <p class="m-0 text-[17px] leading-[1.7] text-muted">{t('about.bio')}</p>
         <div class="flex flex-wrap gap-3 pt-1">
-          <a class={social} href={site.links.github} rel="me">
+          <a class={social} href={site.links.github} target="_blank" rel="me noopener noreferrer">
             <Icon name="github" />
             GitHub
           </a>
-          <a class={social} href={site.links.linkedin} rel="me">
+          <a class={social} href={site.links.linkedin} target="_blank" rel="me noopener noreferrer">
             <Icon name="linkedin" />
             LinkedIn
           </a>
@@ -108,7 +108,8 @@ const social =
       </div>
       <a
         href={site.links.linkedin}
-        rel="me"
+        target="_blank"
+        rel="me noopener noreferrer"
         class="flex h-14 items-center gap-2.5 rounded-xl bg-accent px-7 text-base font-semibold text-on-accent no-underline hover:text-on-accent dark:bg-on-soft dark:text-soft dark:hover:text-soft"
       >
         {t('about.talkCta')}
