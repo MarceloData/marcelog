@@ -10,7 +10,7 @@ const svg = readFileSync(new URL('favicon.svg', pub), 'utf8');
 
 const png = (size, pad = 0) => {
   const src = pad
-    ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#3b6fb6"/><g transform="translate(${pad} ${pad}) scale(${(32 - 2 * pad) / 32})">${svg.replace(/<\/?svg[^>]*>/g, '')}</g></svg>`
+    ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#0d0f12"/><g transform="translate(${pad} ${pad}) scale(${(32 - 2 * pad) / 32})">${svg.replace(/<\/?svg[^>]*>/g, '')}</g></svg>`
     : svg;
   return new Resvg(src, { fitTo: { mode: 'width', value: size } }).render().asPng();
 };
