@@ -7,7 +7,7 @@ const en = useTranslations('en');
 const alternates = Object.fromEntries(locales.map((l) => [l, localePath(l)]));
 ---
 
-<BaseLayout lang="pt" title={pt('404.title')} alternates={alternates}>
+<BaseLayout lang="pt" title={pt('404.title')} alternates={alternates} noindex>
   <section class="dots border-b border-line">
     <div class="wrap flex flex-col gap-6 py-28">
       <p class="m-0 font-mono text-sm text-accent">$ curl -I {Astro.url.pathname} → 404</p>

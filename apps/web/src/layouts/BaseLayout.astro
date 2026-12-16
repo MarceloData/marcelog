@@ -34,6 +34,8 @@ export interface Props {
   publishedTime?: Date;
   modifiedTime?: Date;
   active?: 'articles' | 'categories' | 'about';
+  /** Error pages: keep them out of search results and declare no canonical URL. */
+  noindex?: boolean;
 }
 
 const {
@@ -46,6 +48,7 @@ const {
   publishedTime,
   modifiedTime,
   active,
+  noindex = false,
 } = Astro.props;
 
 const t = useTranslations(lang);
@@ -64,7 +67,7 @@ const ogImage = new URL(image ?? `/og/${lang}.png`, site.url).href;
     <meta name="description" content={metaDescription} />
     <meta name="author" content={site.author.name} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href={`/favicon.ico?v=${iconVersion}`} sizes="32x32" />
     <link rel="icon" href={`/favicon.svg?v=${iconVersion}`} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={`/apple-touch-icon.png?v=${iconVersion}`} />

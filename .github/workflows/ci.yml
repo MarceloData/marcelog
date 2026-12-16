@@ -67,6 +67,8 @@ jobs:
       - run: pnpm build
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
+      # Broken internal links fail the build; a post in one language only is a warning.
+      - run: pnpm check:site
 
   # Holds a write token and a signing identity: no Actions cache restored, no artifact consumed.
   # It rebuilds the image from the commit, scans it, and only then pushes and signs.

@@ -2,3 +2,8 @@ packages:
   - apps/*
 minimumReleaseAgeExclude:
   - prettier@3.10.3
+# Security fixes not yet pulled by the parents (pnpm audit): css-what via astro > svgo > css-select,
+# katex via rehype-katex. Drop each once the parent ships the fixed range.
+overrides:
+  css-what: ^8.1.0
+  katex: ^0.19.1

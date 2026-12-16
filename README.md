@@ -56,13 +56,14 @@ A literal dollar sign must be escaped as `\$`.
 
 ## Commands
 
-| Command         | What it does                                       |
-| --------------- | -------------------------------------------------- |
-| `pnpm dev`      | dev server with drafts                             |
-| `pnpm build`    | static build plus the nginx CSP (`apps/web/build`) |
-| `pnpm check`    | Astro and TypeScript diagnostics                   |
-| `pnpm format`   | Prettier                                           |
-| `pnpm new-post` | bilingual draft                                    |
+| Command           | What it does                                                                  |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `pnpm dev`        | dev server with drafts                                                        |
+| `pnpm build`      | static build plus the nginx CSP (`apps/web/build`)                            |
+| `pnpm check`      | Astro and TypeScript diagnostics                                              |
+| `pnpm check:site` | broken internal links and untranslated posts in `apps/web/dist` (after build) |
+| `pnpm format`     | Prettier                                                                      |
+| `pnpm new-post`   | bilingual draft                                                               |
 
 Container, as it runs in the cluster:
 
