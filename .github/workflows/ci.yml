@@ -138,7 +138,7 @@ jobs:
       # bundles to OCI referrers, and even its classic mode leaves out the Fulcio chain; the
       # cluster's Kyverno 1.18 then fails with "no signatures found" or "unknown authority".
       # Move to v4 only once Kyverno verifies Sigstore bundles. Dependabot ignores this major.
-      - uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
+      - uses: sigstore/cosign-installer@7e8b541eb2e61bf99390e1afd4be13a184e9ebc5 # v3.10.1
 
       # Keyless: the certificate names this workflow on master, triggered by push. monorepo-gitops
       # checks exactly that identity before promoting, and Kyverno checks it again at admission.
