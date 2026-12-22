@@ -21,7 +21,7 @@
     "@fontsource/space-grotesk": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "astro-expressive-code": "^0.44.4",
     "katex": "^0.19.1",
     "rehype-external-links": "^3.0.0",
