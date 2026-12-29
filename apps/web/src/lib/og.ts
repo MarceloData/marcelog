@@ -33,9 +33,9 @@ let fontsPromise: ReturnType<typeof loadFonts> | undefined;
 
 async function loadFonts() {
   const [display, sans, mono] = await Promise.all([
-    readFile(join(fontDir('space-grotesk'), 'space-grotesk-latin-700-normal.woff')),
-    readFile(join(fontDir('inter'), 'inter-latin-500-normal.woff')),
-    readFile(join(fontDir('jetbrains-mono'), 'jetbrains-mono-latin-500-normal.woff')),
+    readFile(join(fontDir('space-grotesk'), 'space-grotesk-latin-700-normal.woff2')),
+    readFile(join(fontDir('inter'), 'inter-latin-500-normal.woff2')),
+    readFile(join(fontDir('jetbrains-mono'), 'jetbrains-mono-latin-500-normal.woff2')),
   ]);
   return [
     { name: 'Space Grotesk', data: display, weight: 700 as const, style: 'normal' as const },

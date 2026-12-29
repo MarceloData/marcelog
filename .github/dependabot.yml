@@ -6,6 +6,9 @@ updates:
     groups:
       astro:
         patterns: ['astro', '@astrojs/*', 'astro-*']
+      # One PR for every font, majors included: the OG images read files of all three packages.
+      fonts:
+        patterns: ['@fontsource/*']
       minor-and-patch:
         update-types: [minor, patch]
     ignore:
