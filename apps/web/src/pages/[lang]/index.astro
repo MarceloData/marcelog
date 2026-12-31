@@ -65,6 +65,7 @@ const alternates = Object.fromEntries(locales.map((l) => [l, localePath(l)]));
       <h2 class="m-0 font-display text-[40px] tracking-tight text-heading">{t('home.latest')}</h2>
       <a href={localePath(lang, 'archive')} class="text-[15px] font-semibold no-underline">
         {t('home.viewArchive')}
+        <Icon name="arrow" size={16} class="ml-0.5 inline align-[-3px]" />
       </a>
     </div>
     {latest.length > 0 ? (

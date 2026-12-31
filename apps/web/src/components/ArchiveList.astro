@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { formatDate, useTranslations, type Lang } from '../i18n/ui';
 import { groupByYear, type Post } from '../lib/posts';
 import { getCategory } from '../site.config';
@@ -86,7 +87,7 @@ const sortButton =
                     {t('post.minutes', { n: post.minutes })}
                   </span>
                   <span aria-hidden="true" class="text-xl text-faint group-hover:text-accent">
-                    →
+                    <Icon name="arrow" size={20} />
                   </span>
                 </a>
               </li>

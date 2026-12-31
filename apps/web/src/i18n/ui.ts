@@ -42,7 +42,7 @@ const pt = {
   'home.explore': 'Explorar:',
   'home.all': 'Tudo',
   'home.latest': 'Últimos artigos',
-  'home.viewArchive': 'Ver arquivo completo →',
+  'home.viewArchive': 'Ver arquivo completo',
   'home.empty': 'Nenhum artigo publicado ainda.',
 
   'post.featured': 'Em destaque',
@@ -137,7 +137,7 @@ const en: Record<UiKey, string> = {
   'home.explore': 'Explore:',
   'home.all': 'All',
   'home.latest': 'Latest articles',
-  'home.viewArchive': 'Full archive →',
+  'home.viewArchive': 'Full archive',
   'home.empty': 'No articles published yet.',
 
   'post.featured': 'Featured',
